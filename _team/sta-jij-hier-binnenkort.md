@@ -4,6 +4,7 @@ email: zilla@humanc.nl
 phonenumber: 06 11 00 60 48
 photo_url: /assets/images/upload/icoon-werken-bij.png
 bg_color: Donkerblauw
+menu: menu-inactive
 nl:
   title: Werk jij binnenkort bij ons?
   function: Organisatieadviseur

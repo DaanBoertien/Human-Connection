@@ -60,10 +60,12 @@ collections:
     - { label: "Functie", name: "function", widget: "string" } # Dutch label
     - { label: "Fotobeschrijving", name: "photo_description", widget: "string" } # Dutch label
     - { label: "Samenvatting", name: "summary", widget: "markdown" } # Dutch label
-    - { label: "Uitleg", name: "uitleg", widget: "markdown" } # Dutch label
-    - { label: "Kaart Titel", name: "card_title", widget: "string" } # Dutch label
+    # Optional in English: an untranslated card must still save (Sveltia 5 blocks a
+    # save on any empty required field; the vacancy card has no English text here).
+    - { label: "Uitleg", name: "uitleg", widget: "markdown", required: false } # Dutch label
+    - { label: "Kaart Titel", name: "card_title", widget: "string", required: false } # Dutch label
     - { label: "Soundbites Titel", name: "soundbites", widget: "string" } # Dutch label
-    - { label: "Soundbites Tekst", name: "soundbites_text", widget: "text" } # Dutch label
+    - { label: "Soundbites Tekst", name: "soundbites_text", widget: "text", required: false } # Dutch label
 
 # Collection for managing content stored in YAML files (e.g., translations, site data)
 - name: "translations"
@@ -275,7 +277,16 @@ collections:
       fields:
       # Fields within this section
       - { label: "Titel", name: "title", widget: "string" }
-      - { label: "Vacature Open?", name: "vacature-open", widget: "boolean" }
+      # A select, not a boolean: the menu shows "Werken bij ons" only when the
+      # value is the string "ja" (_includes/nav.html), and a boolean widget
+      # rewrites "ja" to false on every save of this page.
+      - label: "Vacature open?"
+        name: "vacature-open"
+        widget: "select"
+        options:
+        - { label: "Ja", value: "ja" }
+        - { label: "Nee", value: "nee" }
+        default: "nee"
       - { label: "Pagina Afbeelding", name: "pagina-afbeelding", widget: "image" }
       - { label: "Introductietekst", name: "landing-tekst", widget: "markdown" }
       - { label: "Kop", name: "kop", widget: "string" }
