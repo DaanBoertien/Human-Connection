@@ -21,7 +21,7 @@
     # Don't leak full URLs in the Referer header to other origins.
     Referrer-Policy = "strict-origin-when-cross-origin"
     # Disable powerful APIs the site doesn't use.
-    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
 
     # Content-Security-Policy, enforced since 2026-12-21. It ran report-only
     # from September with zero violations across the site; the Netlify
@@ -29,5 +29,5 @@
     # 'unsafe-inline'. The /admin CMS (Sveltia, loaded from unpkg) works under
     # the same policy: it needs api.github.com for content, unpkg for its own
     # chunks, jsdelivr for its fonts, githubstatus.com for its outage notice,
-    # and data:/blob: for image previews and its worker.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://api.github.com https://www.githubstatus.com https://unpkg.com https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+    # and data:/blob: for image previews, its worker and its app manifest.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://api.github.com https://www.githubstatus.com https://unpkg.com https://cdn.jsdelivr.net; worker-src 'self' blob:; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
