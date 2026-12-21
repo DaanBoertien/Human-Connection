@@ -39,7 +39,8 @@ permalink_en: /ctp-contact/
       {% endif %}
       {% assign succes_page = site.pages | where_exp:"item", "item.namespace == 'succes'" | first %}
       {% assign ctp_succes_url = ctp_lang_prefix | append: succes_page.url | replace: '//', '/' %}
-      <form name="connect to perform inschrijving" netlify action="{{ ctp_succes_url }}">
+      <form name="connect to perform inschrijving" netlify netlify-honeypot="bot-field" method="POST" action="{{ ctp_succes_url }}">
+            <p class="hidden-field" hidden><label>Laat dit veld leeg: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
         <div class="did-floating-label-content">
           <input class="did-floating-input" type="text" name="naam"
             placeholder="{% t ctp-contact.placeholder-answer %}" />

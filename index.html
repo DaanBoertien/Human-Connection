@@ -230,7 +230,8 @@ namespace: home
           {% assign succes_page = site.pages | where_exp:"item", "item.namespace == 'succes'" | first %}
           {% assign succes_raw_path = index_lang_prefix | append: succes_page.url %}
           {% assign succes_final_path = succes_raw_path | replace: '//', '/' %}
-          <form name="contact" netlify action="{{ succes_final_path }}">
+          <form name="contact" netlify netlify-honeypot="bot-field" method="POST" action="{{ succes_final_path }}">
+            <p class="hidden-field" hidden><label>Laat dit veld leeg: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
             <div class="did-floating-label-content">
               <input class="did-floating-input" type="text" name="naam"
                 placeholder="{% t home.contact-placeholder %}" />

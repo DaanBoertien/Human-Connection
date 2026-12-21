@@ -31,7 +31,8 @@ title: "contact" # Use H2 text for HTML title
           {% assign succes_url = contact_lang_prefix | append: succes_page.url | replace: '//', '/' %}
           {% endif %}
 
-          <form name="contact" netlify action="{{ succes_url }}"> {% comment %} Use language-aware success page URL {%
+          <form name="contact" netlify netlify-honeypot="bot-field" method="POST" action="{{ succes_url }}">
+            <p class="hidden-field" hidden><label>Laat dit veld leeg: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p> {% comment %} Use language-aware success page URL {%
             endcomment %}
             <div class="did-floating-label-content">
               <input class="did-floating-input" type="text" name="naam" placeholder="{% t home.contact_placeholder %}"

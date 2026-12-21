@@ -23,10 +23,11 @@
     # Disable powerful APIs the site doesn't use.
     Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()"
 
-    # Content-Security-Policy in REPORT-ONLY mode first: it logs violations to
-    # the browser console but blocks nothing, so it cannot break the live site
-    # or the /admin CMS. Watch the console on the deployed site for a few days,
-    # then (a) rename this header to `Content-Security-Policy` to enforce, and
-    # (b) tighten script-src by removing 'unsafe-inline' once the inline init
-    # script in _layouts/default.html is moved to assets/js/script.js.
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://identity.netlify.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com https://identity.netlify.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    # Content-Security-Policy, enforced since 2026-12-21. It ran report-only
+    # from September with zero violations across the site; the Netlify
+    # Identity widget and its inline init script are gone, so scripts need no
+    # 'unsafe-inline'. The /admin CMS (Sveltia, loaded from unpkg) works under
+    # the same policy: it needs api.github.com for content, unpkg for its own
+    # chunks, jsdelivr for its fonts, githubstatus.com for its outage notice,
+    # and data:/blob: for image previews and its worker.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://api.github.com https://www.githubstatus.com https://unpkg.com https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
